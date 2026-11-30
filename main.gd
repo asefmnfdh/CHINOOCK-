@@ -311,18 +311,18 @@ func _build_city_details() -> void:
 
 
 func _build_grid_intersection_markings() -> void:
-	# Keep pedestrian crossings only on the main north/south road.
-	# Each crossing is made from separated transverse bars fully inside the asphalt.
+	# Zebra crossings run horizontally across the main road, perpendicular to travel.
+	# Paint is placed almost flush with the asphalt, never raised like a road obstacle.
 	var crossings := [-72.0, -18.0, 36.0, 90.0]
 	var stripe_color := Color(0.96, 0.97, 0.96)
 	var line_color := Color(0.96, 0.91, 0.76)
 	for crossing_z in crossings:
 		for side in [-1.0, 1.0]:
 			for stripe in range(5):
-				var stripe_z: float = crossing_z + side * (6.4 + float(stripe) * 0.95)
-				_visual_box(self, "GridZebraStripe", Vector3(0.0, 0.105, stripe_z), Vector3(10.8, 0.035, 0.48), stripe_color)
-			# A thin stop line, set just before the crossing and flush with the road.
-			_visual_box(self, "GridStopLine", Vector3(0.0, 0.108, crossing_z + side * 5.9), Vector3(10.8, 0.025, 0.10), line_color)
+				var stripe_z: float = crossing_z + side * (6.5 + float(stripe) * 0.92)
+				_visual_box(self, "GridZebraStripe", Vector3(0.0, 0.052, stripe_z), Vector3(14.8, 0.018, 0.52), stripe_color)
+			# Thin stop line, also flush with the asphalt.
+			_visual_box(self, "GridStopLine", Vector3(0.0, 0.052, crossing_z + side * 5.95), Vector3(14.8, 0.018, 0.10), line_color)
 
 
 
