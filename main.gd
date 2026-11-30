@@ -160,17 +160,18 @@ func _build_world() -> void:
 	_build_urban_details()
 
 func _build_city_details() -> void:
-	# Crosswalks, intersection markings and pedestrian islands.
+	# Zebra crossings: each white bar runs across the road (X axis),
+	# while the bars repeat along the direction of travel (Z axis).
 	for z in [-72.0, -18.0, 36.0, 90.0]:
-		for i in range(12):
-			var x := -7.5 + float(i) * 1.35
-			_visual_box(self, "CrosswalkStripe", Vector3(x, 0.075, z), Vector3(0.78, 0.025, 3.4), Color(0.86, 0.88, 0.86))
-		_visual_box(self, "StopLineLeft", Vector3(-4.3, 0.078, z - 3.0), Vector3(7.8, 0.025, 0.16), Color(0.92, 0.91, 0.82))
-		_visual_box(self, "StopLineRight", Vector3(4.3, 0.078, z - 3.0), Vector3(7.8, 0.025, 0.16), Color(0.92, 0.91, 0.82))
+		for i in range(10):
+			var stripe_z := z - 3.35 + float(i) * 0.74
+			_visual_box(self, "CrosswalkStripe", Vector3(0.0, 0.075, stripe_z), Vector3(15.0, 0.025, 0.42), Color(0.86, 0.88, 0.86))
+		_visual_box(self, "StopLineLeft", Vector3(-4.3, 0.078, z - 4.0), Vector3(7.8, 0.025, 0.16), Color(0.92, 0.91, 0.82))
+		_visual_box(self, "StopLineRight", Vector3(4.3, 0.078, z - 4.0), Vector3(7.8, 0.025, 0.16), Color(0.92, 0.91, 0.82))
 		_build_traffic_signal(-9.0, z - 4.5, true)
 		_build_traffic_signal(9.0, z - 4.5, false)
 
-	# Street furniture, planted areas and parking bays.
+	# Street furniture stays on the sidewalks; keep the asphalt clear of parked obstacles.
 	for i in range(18):
 		var z := -104.0 + float(i) * 12.0
 		var side := -1.0 if i % 2 == 0 else 1.0
@@ -179,8 +180,6 @@ func _build_city_details() -> void:
 			_build_bench(-side * 10.0, z + 3.0)
 		if i % 4 == 1:
 			_build_bin(side * 9.9, z + 2.0)
-		if i % 5 == 0:
-			_build_parked_car(side * 7.15, z - 3.0, i)
 
 	# Decorative road arrows and lane guidance.
 	for z in [-48.0, 12.0, 72.0]:
@@ -188,12 +187,12 @@ func _build_city_details() -> void:
 		_visual_box(self, "LaneArrowHead", Vector3(-3.0, 0.085, z + 1.0), Vector3(1.0, 0.025, 0.14), Color(0.78, 0.81, 0.80))
 
 func _build_city_life() -> void:
-	# Moving traffic stays in the two opposing lanes, away from the player's center lane.
+	# Moving traffic stays well away from the center driving path.
 	for i in range(8):
 		var vehicle := Node3D.new()
 		vehicle.name = "TrafficVehicle"
 		vehicle.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
-		var lane := -4.4 if i % 2 == 0 else 4.4
+		var lane := -5.8 if i % 2 == 0 else 5.8
 		vehicle.position = Vector3(lane, 0.0, -105.0 + float(i) * 29.0)
 		var paint_colors := [Color(0.72, 0.12, 0.08), Color(0.08, 0.28, 0.62), Color(0.72, 0.72, 0.68), Color(0.08, 0.10, 0.13), Color(0.68, 0.48, 0.12)]
 		var paint: Color = paint_colors[i % paint_colors.size()]
@@ -279,7 +278,7 @@ func _process(delta: float) -> void:
 		var vehicle := traffic_vehicles[i]
 		var direction: float = traffic_directions[i]
 		vehicle.position.z += direction * traffic_speeds[i] * delta
-		vehicle.position.x = (-4.4 if i % 2 == 0 else 4.4) + sin(Time.get_ticks_msec() * 0.0007 + float(i)) * 0.10
+		vehicle.position.x = (-5.8 if i % 2 == 0 else 5.8) + sin(Time.get_ticks_msec() * 0.0007 + float(i)) * 0.10
 		if direction < 0.0 and vehicle.position.z < -125.0:
 			vehicle.position.z = 125.0 + float(i % 3) * 8.0
 		elif direction > 0.0 and vehicle.position.z > 125.0:
@@ -479,10 +478,7 @@ func _build_urban_details() -> void:
 		post.position = Vector3(side * 10.65, 1.2, z)
 		city_root.add_child(post)
 		_visual_box(self, "StreetNameSign", Vector3(side * 10.65, 2.25, z), Vector3(0.12, 0.42, 1.5), Color(0.035, 0.22, 0.18), 0.15, 0.45)
-	for z in [-94.0, -40.0, 14.0, 68.0]:
-		for i in range(3):
-			var x := 5.2 + float(i) * 1.05
-			_visual_box(self, "ParkingBayLine", Vector3(x, 0.085, z), Vector3(0.055, 0.02, 5.0), Color(0.76, 0.80, 0.79))
+	# No parking bays or parked vehicles are painted/placed on the active asphalt lanes.
 
 func _build_tree(x: float, z: float, scale_factor: float) -> void:
 	var trunk := MeshInstance3D.new()
