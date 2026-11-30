@@ -304,10 +304,7 @@ func _build_city_details() -> void:
 			# Keep parked vehicles in the roadside parking strip, never in the driving lanes.
 			_build_parked_car(side * 13.0, z - 3.0, i)
 
-	# Decorative road arrows and lane guidance.
-	for z in [-48.0, 12.0, 72.0]:
-		_visual_box(self, "LaneArrowStem", Vector3(-3.0, 0.085, z), Vector3(0.13, 0.025, 2.0), Color(0.78, 0.81, 0.80))
-		_visual_box(self, "LaneArrowHead", Vector3(-3.0, 0.085, z + 1.0), Vector3(1.0, 0.025, 0.14), Color(0.78, 0.81, 0.80))
+	# Keep the driving lane completely clear; no raised decorative arrow meshes.
 
 
 func _build_grid_intersection_markings() -> void:
