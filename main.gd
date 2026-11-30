@@ -180,11 +180,11 @@ func _build_world() -> void:
 	for sidewalk_x in [-9.7, 9.7]:
 		var sidewalk_start := -120.0
 		for crossing_z in [-72.0, -18.0, 36.0, 90.0]:
-			var sidewalk_end: float = crossing_z - 6.5
+			var sidewalk_end: float = crossing_z - 8.2
 			if sidewalk_end > sidewalk_start:
 				var sidewalk_length: float = sidewalk_end - sidewalk_start
 				_solid_box("MainRoadSidewalkSegment", Vector3(sidewalk_x, 0.0, sidewalk_start + sidewalk_length * 0.5), Vector3(2.2, 0.24, sidewalk_length), Color(0.58, 0.60, 0.60))
-			sidewalk_start = crossing_z + 6.5
+			sidewalk_start = crossing_z + 8.2
 		if sidewalk_start < 120.0:
 			var sidewalk_length: float = 120.0 - sidewalk_start
 			_solid_box("MainRoadSidewalkSegment", Vector3(sidewalk_x, 0.0, sidewalk_start + sidewalk_length * 0.5), Vector3(2.2, 0.24, sidewalk_length), Color(0.58, 0.60, 0.60))
