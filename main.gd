@@ -164,7 +164,7 @@ func _build_city_details() -> void:
 	# while the bars repeat along the direction of travel (Z axis).
 	for z in [-72.0, -18.0, 36.0, 90.0]:
 		for i in range(10):
-			var stripe_z := z - 3.35 + float(i) * 0.74
+			var stripe_z: float = z - 3.35 + float(i) * 0.74
 			_visual_box(self, "CrosswalkStripe", Vector3(0.0, 0.075, stripe_z), Vector3(15.0, 0.025, 0.42), Color(0.86, 0.88, 0.86))
 		_visual_box(self, "StopLineLeft", Vector3(-4.3, 0.078, z - 4.0), Vector3(7.8, 0.025, 0.16), Color(0.92, 0.91, 0.82))
 		_visual_box(self, "StopLineRight", Vector3(4.3, 0.078, z - 4.0), Vector3(7.8, 0.025, 0.16), Color(0.92, 0.91, 0.82))
