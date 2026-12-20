@@ -4,6 +4,7 @@ extends Node
 var world_root: Node3D
 var sun: DirectionalLight3D
 var world_environment: WorldEnvironment
+var player_car: CharacterBody3D
 # Start at midday for clear first-launch visibility on mobile screens.
 var elapsed := 120.0
 const DAY_LENGTH := 240.0
@@ -20,6 +21,7 @@ func _setup_upgrade() -> void:
 			sun = child
 		elif child is WorldEnvironment:
 			world_environment = child
+	player_car = world_root.get_node_or_null("PlayerCar") as CharacterBody3D
 	_add_street_lights()
 	_add_vehicle_headlights()
 	_update_lighting()
@@ -46,6 +48,18 @@ func _update_lighting() -> void:
 	for light in get_tree().get_nodes_in_group("chinock_night_lights"):
 		if light is OmniLight3D or light is SpotLight3D:
 			light.visible = night > 0.38
+	_update_vehicle_lamp_emission(night)
+
+func _update_vehicle_lamp_emission(night: float) -> void:
+	if not is_instance_valid(player_car):
+		return
+	# The visible LED meshes now brighten with the same night factor as the real lights.
+	for lamp_name in ["LEDHeadlight", "TailLight"]:
+		for lamp in player_car.find_children(lamp_name, "MeshInstance3D", true, false):
+			var material := lamp.material_override as StandardMaterial3D
+			if material == null:
+				continue
+			material.emission_energy_multiplier = 0.45 + night * 1.15
 
 func _add_street_lights() -> void:
 	for i in range(14):
@@ -61,8 +75,8 @@ func _add_street_lights() -> void:
 		world_root.add_child(lamp)
 
 func _add_vehicle_headlights() -> void:
-	var car := world_root.get_node_or_null("PlayerCar") as CharacterBody3D
-	if car == null:
+	var car := player_car
+	if not is_instance_valid(car):
 		return
 	for side in [-1.0, 1.0]:
 		var lamp := SpotLight3D.new()
