@@ -5,6 +5,8 @@ var world_root: Node3D
 var sun: DirectionalLight3D
 var world_environment: WorldEnvironment
 var player_car: CharacterBody3D
+var vehicle_emissive_materials: Array[StandardMaterial3D] = []
+var night_lights: Array[Node] = []
 # Start at midday for clear first-launch visibility on mobile screens.
 var elapsed := 120.0
 const DAY_LENGTH := 240.0
@@ -24,6 +26,8 @@ func _setup_upgrade() -> void:
 	player_car = world_root.get_node_or_null("PlayerCar") as CharacterBody3D
 	_add_street_lights()
 	_add_vehicle_headlights()
+	_cache_vehicle_lamp_materials()
+	night_lights = get_tree().get_nodes_in_group("chinock_night_lights")
 	_update_lighting()
 
 func _process(delta: float) -> void:
@@ -45,7 +49,7 @@ func _update_lighting() -> void:
 	if env:
 		env.ambient_light_energy = 0.22 + daylight * 0.78
 		env.fog_light_color = Color(0.035, 0.055, 0.12).lerp(Color(0.53, 0.66, 0.77), daylight)
-	for light in get_tree().get_nodes_in_group("chinock_night_lights"):
+	for light in night_lights:
 		if light is OmniLight3D:
 			light.visible = night > 0.02
 			light.light_energy = 1.25 * smoothstep(0.12, 0.82, night)
@@ -54,16 +58,21 @@ func _update_lighting() -> void:
 			light.light_energy = 2.2 * smoothstep(0.12, 0.82, night)
 	_update_vehicle_lamp_emission(night)
 
-func _update_vehicle_lamp_emission(night: float) -> void:
+func _cache_vehicle_lamp_materials() -> void:
+	vehicle_emissive_materials.clear()
 	if not is_instance_valid(player_car):
 		return
-	# The visible LED meshes now brighten with the same night factor as the real lights.
 	for lamp_name in ["LEDHeadlight", "TailLight"]:
 		for lamp in player_car.find_children(lamp_name, "MeshInstance3D", true, false):
 			var material := lamp.material_override as StandardMaterial3D
-			if material == null:
-				continue
-			material.emission_energy_multiplier = 0.45 + night * 1.15
+			if material != null:
+				vehicle_emissive_materials.append(material)
+
+func _update_vehicle_lamp_emission(night: float) -> void:
+	var energy := 0.45 + night * 1.15
+	for material in vehicle_emissive_materials:
+		if is_instance_valid(material):
+			material.emission_energy_multiplier = energy
 
 func _add_street_lights() -> void:
 	for i in range(14):
