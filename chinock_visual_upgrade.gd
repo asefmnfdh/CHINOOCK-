@@ -71,9 +71,11 @@ func _update_lighting() -> void:
 		if light is OmniLight3D:
 			light.visible = night > 0.02
 			light.light_energy = 1.25 * smoothstep(0.12, 0.82, night)
+			light.omni_range = 9.0 + night * 3.0
 		elif light is SpotLight3D:
 			light.visible = night > 0.02
 			light.light_energy = 2.2 * smoothstep(0.12, 0.82, night)
+			light.spot_range = 30.0 + night * 8.0
 	_update_vehicle_lamp_emission(night)
 
 func _cache_vehicle_lamp_materials() -> void:
