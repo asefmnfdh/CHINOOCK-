@@ -53,6 +53,7 @@ func _update_lighting() -> void:
 	var env := world_environment.environment
 	if env:
 		env.ambient_light_energy = 0.22 + daylight * 0.78
+		env.ambient_light_color = Color(0.30, 0.39, 0.62).lerp(Color(0.78, 0.68, 0.58), daylight)
 		env.fog_light_color = Color(0.035, 0.055, 0.12).lerp(Color(0.53, 0.66, 0.77), daylight)
 		env.glow_intensity = 0.18 + night * 0.22
 		env.fog_density = 0.0007 + night * 0.00055
