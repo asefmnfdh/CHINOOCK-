@@ -54,6 +54,12 @@ func _update_lighting() -> void:
 	if env:
 		env.ambient_light_energy = 0.22 + daylight * 0.78
 		env.fog_light_color = Color(0.035, 0.055, 0.12).lerp(Color(0.53, 0.66, 0.77), daylight)
+		var sky_material := env.sky.sky_material as ProceduralSkyMaterial if env.sky else null
+		if sky_material:
+			sky_material.sky_top_color = Color(0.018, 0.028, 0.075).lerp(Color(0.16, 0.20, 0.32), daylight)
+			sky_material.sky_horizon_color = Color(0.035, 0.055, 0.12).lerp(Color(1.0, 0.53, 0.29), daylight)
+			sky_material.ground_bottom_color = Color(0.012, 0.018, 0.035).lerp(Color(0.055, 0.065, 0.085), daylight)
+			sky_material.ground_horizon_color = Color(0.025, 0.04, 0.08).lerp(Color(0.52, 0.30, 0.23), daylight)
 	for light in night_lights:
 		if light is OmniLight3D:
 			light.visible = night > 0.02
