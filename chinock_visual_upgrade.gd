@@ -7,6 +7,8 @@ var world_environment: WorldEnvironment
 var player_car: CharacterBody3D
 var vehicle_emissive_materials: Array[StandardMaterial3D] = []
 var night_lights: Array[Node] = []
+var lighting_update_timer := 0.0
+const LIGHTING_UPDATE_INTERVAL := 0.05
 # Start at midday for clear first-launch visibility on mobile screens.
 var elapsed := 120.0
 const DAY_LENGTH := 240.0
@@ -34,7 +36,10 @@ func _process(delta: float) -> void:
 	if world_root == null:
 		return
 	elapsed = fmod(elapsed + delta, DAY_LENGTH)
-	_update_lighting()
+	lighting_update_timer += delta
+	if lighting_update_timer >= LIGHTING_UPDATE_INTERVAL:
+		lighting_update_timer = fmod(lighting_update_timer, LIGHTING_UPDATE_INTERVAL)
+		_update_lighting()
 
 func _update_lighting() -> void:
 	if sun == null or world_environment == null:
