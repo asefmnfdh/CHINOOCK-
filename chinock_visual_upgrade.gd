@@ -48,7 +48,7 @@ func _update_lighting() -> void:
 	var daylight := clampf(0.5 + 0.5 * sin(phase - PI * 0.5), 0.08, 1.0)
 	var night := 1.0 - daylight
 	sun.rotation_degrees = Vector3(-18.0 - daylight * 48.0, -30.0 + elapsed * 0.12, 0.0)
-	sun.light_energy = 0.12 + daylight * 1.25
+	sun.light_energy = 0.16 + smoothstep(0.08, 1.0, daylight) * 1.20
 	sun.light_specular = 0.35 + daylight * 0.65
 	# Avoid spending mobile GPU time on long directional shadows in deep night.
 	sun.shadow_enabled = daylight > 0.25
