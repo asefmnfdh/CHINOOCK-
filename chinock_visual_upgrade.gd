@@ -10,8 +10,8 @@ var night_lights: Array[Node] = []
 var lighting_update_timer := 0.0
 const LIGHTING_UPDATE_INTERVAL := 0.05
 # Start at midday for clear first-launch visibility on mobile screens.
-var elapsed := 120.0
-const DAY_LENGTH := 240.0
+var elapsed := 240.0
+const DAY_LENGTH := 480.0
 
 func _ready() -> void:
 	call_deferred("_setup_upgrade")
