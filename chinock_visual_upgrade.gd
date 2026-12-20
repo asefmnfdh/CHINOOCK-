@@ -4,8 +4,8 @@ extends Node
 var world_root: Node3D
 var sun: DirectionalLight3D
 var world_environment: WorldEnvironment
-# Start in daylight so the first launch is clearly visible on mobile screens.
-var elapsed := 60.0
+# Start at midday for clear first-launch visibility on mobile screens.
+var elapsed := 120.0
 const DAY_LENGTH := 240.0
 
 func _ready() -> void:
