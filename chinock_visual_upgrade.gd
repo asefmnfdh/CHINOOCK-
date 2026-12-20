@@ -72,10 +72,12 @@ func _update_lighting() -> void:
 			light.visible = night > 0.02
 			light.light_energy = 1.25 * smoothstep(0.12, 0.82, night)
 			light.omni_range = 9.0 + night * 3.0
+			light.light_color = Color(1.0, 0.82, 0.62).lerp(Color(1.0, 0.68, 0.38), night)
 		elif light is SpotLight3D:
 			light.visible = night > 0.02
 			light.light_energy = 2.2 * smoothstep(0.12, 0.82, night)
 			light.spot_range = 30.0 + night * 8.0
+			light.light_color = Color(0.78, 0.88, 1.0).lerp(Color(0.92, 0.95, 1.0), night)
 	_update_vehicle_lamp_emission(night)
 
 func _cache_vehicle_lamp_materials() -> void:
