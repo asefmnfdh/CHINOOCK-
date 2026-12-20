@@ -581,6 +581,11 @@ func _build_building(x: float, z: float, h: float, wall_color: Color, seed: int)
 	var road_side := 1.0 if x < 0.0 else -1.0
 	var face_x := x + road_side * (width * 0.5 + 0.035)
 	var glass := _material(Color(0.12, 0.42, 0.61), 0.38, 0.18)
+	var glass_shaded := _material(Color(0.055, 0.18, 0.27), 0.32, 0.22)
+	var glass_warm := _material(Color(0.72, 0.48, 0.22), 0.28, 0.2)
+	glass_warm.emission_enabled = true
+	glass_warm.emission = Color(0.42, 0.20, 0.07)
+	glass_warm.emission_energy_multiplier = 0.28
 	for floor_index in range(max(2, int(h / 2.8))):
 		var wy := 1.7 + float(floor_index) * 2.7
 		for col in range(3):
@@ -589,7 +594,12 @@ func _build_building(x: float, z: float, h: float, wall_color: Color, seed: int)
 			var pane := BoxMesh.new()
 			pane.size = Vector3(0.07, 1.45, 1.75)
 			window.mesh = pane
-			window.material_override = glass
+			if posmod(seed + floor_index * 3 + col, 7) == 0:
+				window.material_override = glass_warm
+			elif posmod(seed + floor_index + col, 4) == 0:
+				window.material_override = glass_shaded
+			else:
+				window.material_override = glass
 			window.position = Vector3(face_x, wy, wz)
 			city_root.add_child(window)
 			_visual_box(self, "WindowFrame", Vector3(face_x + road_side * 0.045, wy, wz), Vector3(0.08, 0.09, 1.9), Color(0.10, 0.13, 0.17))
