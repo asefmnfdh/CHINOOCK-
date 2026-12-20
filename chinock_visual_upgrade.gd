@@ -50,6 +50,8 @@ func _update_lighting() -> void:
 	sun.rotation_degrees = Vector3(-18.0 - daylight * 48.0, -30.0 + elapsed * 0.12, 0.0)
 	sun.light_energy = 0.12 + daylight * 1.25
 	sun.light_specular = 0.35 + daylight * 0.65
+	# Avoid spending mobile GPU time on long directional shadows in deep night.
+	sun.shadow_enabled = daylight > 0.25
 	sun.light_color = Color(0.34, 0.43, 0.68).lerp(Color(1.0, 0.88, 0.72), daylight)
 	var env := world_environment.environment
 	if env:
