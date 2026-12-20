@@ -87,7 +87,7 @@ func _cache_vehicle_lamp_materials() -> void:
 				vehicle_emissive_materials.append(material)
 
 func _update_vehicle_lamp_emission(night: float) -> void:
-	var energy := 0.45 + night * 1.15
+	var energy := 0.30 + night * 1.50
 	for material in vehicle_emissive_materials:
 		if is_instance_valid(material):
 			material.emission_energy_multiplier = energy
