@@ -308,7 +308,7 @@ func _build_city_details() -> void:
 
 
 func _build_grid_intersection_markings() -> void:
-	# Zebra crossings run horizontally across the main road, perpendicular to travel.
+	# Zebra crossings are rotated 90 degrees from the previous layout, across the road in the requested opposite orientation.
 	# Paint is placed almost flush with the asphalt, never raised like a road obstacle.
 	var crossings := [-72.0, -18.0, 36.0, 90.0]
 	var stripe_color := Color(0.96, 0.97, 0.96)
@@ -317,9 +317,9 @@ func _build_grid_intersection_markings() -> void:
 		for side in [-1.0, 1.0]:
 			for stripe in range(5):
 				var stripe_z: float = crossing_z + side * (6.5 + float(stripe) * 0.92)
-				_visual_box(self, "GridZebraStripe", Vector3(0.0, 0.052, stripe_z), Vector3(14.8, 0.018, 0.52), stripe_color)
+				_visual_box(self, "GridZebraStripe", Vector3(0.0, 0.052, stripe_z), Vector3(0.52, 0.018, 14.8), stripe_color)
 			# Thin stop line, also flush with the asphalt.
-			_visual_box(self, "GridStopLine", Vector3(0.0, 0.052, crossing_z + side * 5.95), Vector3(14.8, 0.018, 0.10), line_color)
+			_visual_box(self, "GridStopLine", Vector3(0.0, 0.052, crossing_z + side * 5.95), Vector3(0.10, 0.018, 14.8), line_color)
 
 
 
