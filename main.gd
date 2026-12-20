@@ -302,24 +302,34 @@ func _build_city_details() -> void:
 			_build_bin(side * 9.9, z + 2.0)
 		if i % 5 == 0:
 			# Keep parked vehicles in the roadside parking strip, never in the driving lanes.
-			_build_parked_car(side * 13.0, z - 3.0, i)
+			_build_parked_car(side * 15.0, z - 3.0, i)
 
 	# Keep the driving lane completely clear; no raised decorative arrow meshes.
 
 
 func _build_grid_intersection_markings() -> void:
-	# Zebra crossings are rotated 90 degrees from the previous layout, across the road in the requested opposite orientation.
-	# Paint is placed almost flush with the asphalt, never raised like a road obstacle.
+	# Zebra stripes cross each carriageway at right angles; all paint stays flush with asphalt.
 	var crossings := [-72.0, -18.0, 36.0, 90.0]
+	var avenues := [-84.0, -56.0, -28.0, 0.0, 28.0, 56.0, 84.0]
 	var stripe_color := Color(0.96, 0.97, 0.96)
 	var line_color := Color(0.96, 0.91, 0.76)
+	# Four pedestrian crossings around the main north-south road at every cross street.
 	for crossing_z in crossings:
 		for side in [-1.0, 1.0]:
 			for stripe in range(5):
 				var stripe_z: float = crossing_z + side * (6.5 + float(stripe) * 0.92)
-				_visual_box(self, "GridZebraStripe", Vector3(0.0, 0.052, stripe_z), Vector3(0.52, 0.018, 14.8), stripe_color)
-			# Thin stop line, also flush with the asphalt.
-			_visual_box(self, "GridStopLine", Vector3(0.0, 0.052, crossing_z + side * 5.95), Vector3(0.10, 0.018, 14.8), line_color)
+				_visual_box(self, "GridZebraStripe", Vector3(0.0, 0.052, stripe_z), Vector3(16.0, 0.018, 0.52), stripe_color)
+			_visual_box(self, "GridStopLine", Vector3(0.0, 0.052, crossing_z + side * 5.95), Vector3(16.0, 0.018, 0.10), line_color)
+	# Add crossings on the other north-south avenues and on both sides of each avenue.
+	for avenue_x in avenues:
+		if avenue_x == 0.0:
+			continue
+		for crossing_z in crossings:
+			for side in [-1.0, 1.0]:
+				for stripe in range(5):
+					var stripe_x: float = avenue_x + side * (6.5 + float(stripe) * 0.92)
+					_visual_box(self, "GridZebraStripe", Vector3(stripe_x, 0.052, crossing_z), Vector3(0.52, 0.018, 11.0), stripe_color)
+				_visual_box(self, "GridStopLine", Vector3(avenue_x + side * 5.95, 0.052, crossing_z), Vector3(0.10, 0.018, 11.0), line_color)
 
 
 
