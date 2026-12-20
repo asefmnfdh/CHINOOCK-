@@ -46,8 +46,12 @@ func _update_lighting() -> void:
 		env.ambient_light_energy = 0.22 + daylight * 0.78
 		env.fog_light_color = Color(0.035, 0.055, 0.12).lerp(Color(0.53, 0.66, 0.77), daylight)
 	for light in get_tree().get_nodes_in_group("chinock_night_lights"):
-		if light is OmniLight3D or light is SpotLight3D:
-			light.visible = night > 0.38
+		if light is OmniLight3D:
+			light.visible = night > 0.02
+			light.light_energy = 1.25 * smoothstep(0.12, 0.82, night)
+		elif light is SpotLight3D:
+			light.visible = night > 0.02
+			light.light_energy = 2.2 * smoothstep(0.12, 0.82, night)
 	_update_vehicle_lamp_emission(night)
 
 func _update_vehicle_lamp_emission(night: float) -> void:
